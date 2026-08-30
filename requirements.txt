@@ -1,9 +1,7 @@
-fastapi>=0.115.0
-uvicorn[standard]>=0.30.0
-python-multipart>=0.0.9
-chromadb>=0.5.0
-google-genai>=0.8.0
-pypdf>=5.0.0
-langchain-text-splitters>=0.3.0
-pydantic>=2.8.0
-python-dotenv>=1.0.1
+fastapi==0.128.2
+uvicorn[standard]==0.48.0
+python-multipart==0.0.29
+chromadb==1.5.9
+google-genai==2.20.0
+pypdf==5.9.0
+python-dotenv==1.2.2

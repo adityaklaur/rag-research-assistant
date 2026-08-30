@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Upload research documents and ask grounded questions with Gemini RAG." />
+  <title>AI Research Assistant</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Gemini + Chroma RAG</p>
+        <h1>AI Research Assistant</h1>
+        <p class="subhead">Upload PDFs or text documents, index them, and ask context-aware questions grounded in your files.</p>
+      </div>
+      <div id="statusBadge" class="status status-warn">Checking backend…</div>
+    </header>
+
+    <section class="layout">
+      <aside class="card upload-card">
+        <div class="section-title-row">
+          <div>
+            <h2>Documents</h2>
+            <p>PDF, TXT, MD, or TEXT</p>
+          </div>
+        </div>
+
+        <label class="dropzone" for="fileInput">
+          <span class="doc-icon">⇧</span>
+          <strong>Select files</strong>
+          <span>Multiple files supported</span>
+          <input id="fileInput" type="file" multiple accept=".pdf,.txt,.md,.text" />
+        </label>
+        <div id="selectedFiles" class="selected-files"></div>
+        <button id="uploadBtn" class="button primary" type="button">Upload &amp; Index</button>
+        <p id="uploadMessage" class="message" aria-live="polite"></p>
+
+        <div class="divider"></div>
+        <div class="section-title-row compact">
+          <h3>Indexed files</h3>
+          <button id="refreshDocsBtn" class="text-button" type="button">Refresh</button>
+        </div>
+        <div id="documentList" class="document-list">
+          <p class="muted">No documents loaded yet.</p>
+        </div>
+      </aside>
+
+      <section class="card chat-card">
+        <div class="chat-header">
+          <div>
+            <h2>Research Chat</h2>
+            <p>Answers are generated from retrieved document context.</p>
+          </div>
+          <button id="clearBtn" class="button ghost small" type="button">Clear chat</button>
+        </div>
+
+        <div id="chatMessages" class="messages" aria-live="polite">
+          <div class="empty-state">
+            <div class="spark">✦</div>
+            <h3>Ask your documents</h3>
+            <p>Upload a file, then ask for a summary, key findings, methodology, definitions, or evidence.</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button data-prompt="Summarize the uploaded documents and list the main findings." type="button">Summarize</button>
+          <button data-prompt="What are the key topics discussed in the uploaded documents?" type="button">Key topics</button>
+          <button data-prompt="What are the most important research questions or issues in these documents?" type="button">Important questions</button>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <textarea id="questionInput" rows="2" maxlength="5000" placeholder="Ask anything about your uploaded documents…"></textarea>
+          <button id="sendBtn" class="button primary send" type="submit">Send</button>
+        </form>
+        <p id="chatError" class="message error" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <footer>FastAPI · Gemini · ChromaDB · Persistent local vector store</footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

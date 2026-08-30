@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: rag-research-assistant
+    runtime: docker
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GENERATION_MODEL
+        value: gemini-3.6-flash
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: CHROMA_PATH
+        value: /app/data/chroma_db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+    disk:
+      name: rag-data
+      mountPath: /app/data
+      sizeGB: 1
